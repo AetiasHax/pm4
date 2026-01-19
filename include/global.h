@@ -1,12 +1,13 @@
-#ifndef PH_GLOBAL_H
-#define PH_GLOBAL_H
+#ifndef _PM4_GLOBAL_H
+#define _PM4_GLOBAL_H
 
-#define GET_FLAG(arr, pos) (((1 << ((pos) & 0x1f)) & (arr)[((u32) (pos)) >> 5]) != 0)
-#define SET_FLAG(arr, pos) ((arr)[((u32) (pos)) >> 5] |= 1 << ((pos) & 0x1f))
-#define RESET_FLAG(arr, pos) ((arr)[((u32) (pos)) >> 5] &= ~(1 << ((pos) & 0x1f)))
+typedef s8 unk8;
+typedef s16 unk16;
+typedef s32 unk32;
 
-#define ARRAY_LEN_U(arr) (u32)((sizeof(arr) / sizeof(*arr)))
 #define ARRAY_LEN(arr) (s32)(sizeof(arr) / sizeof(*arr))
+
+#define MIN(a, b) ((a) < (b) ? (a) : (b))
 
 // Prevent the IDE from reporting errors that the compiler/linker won't report
 #ifdef __INTELLISENSE__
@@ -14,16 +15,5 @@
 
 #define ARM _Pragma("thumb off")
 #define THUMB _Pragma("thumb on")
-
-// `override` was added in C++11 before the DS, so we only use the keyword to indicate overriden functions
-#define override
-
-// Define .sbss variables by using #pragma section sbss begin|end
-#pragma define_section sbss ".data" \
-                            ".sbss"
-
-// Force variables to be in .data by using #pragma section force_data begin|end
-#pragma define_section force_data ".data" \
-                                  ".data"
 
 #endif

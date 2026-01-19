@@ -35,7 +35,7 @@ CC_FLAGS = " ".join([
     "-O4,p",                # Optimize maximally for performance
     "-enum int",            # Use int-sized enums
     "-char signed",         # Char type is signed
-    "-str noreuse",         # Equivalent strings are different objects
+    "-str reuse",           # Reuse strings
     "-proc arm946e",        # Target processor
     "-gccext,on",           # Enable GCC extensions
     "-fp soft",             # Compute float operations in software
@@ -45,6 +45,8 @@ CC_FLAGS = " ".join([
     "-RTTI off",            # Disable runtime type information
     "-interworking",        # Enable ARM/Thumb interworking
     "-w off",               # Disable warnings
+    "-requireprotos",       # Require function prototypes
+    "-ipa file",            # Interprocedural analysis per source file
     "-sym on",              # Debug info, including line numbers
     "-gccinc",              # Interpret #include "..." and #include <...> equally
     "-nolink",              # Do not link
